@@ -1,27 +1,13 @@
-# NFS Unbound Controller Fix — handoff (by cynexc)
+# NFS Unbound Controller Fix
 
-Windows tray-less background app that auto-replugs the game controller when Need for Speed Unbound starts (works around the PC bug where the controller is mis-mapped / not detected until you unplug and replug it in-game).
+A small Windows app by cynexc. When Need for Speed Unbound starts, it automatically "replugs" your controller, so you don't have to unplug and replug it yourself when the game mis-maps it or doesn't detect it.
 
-## Files
-- `main.go` — admin self-elevation, single instance (127.0.0.1:47820), game watcher (Toolhelp32 snapshot for NeedForSpeedUnbound.exe), PowerShell Disable/Enable-PnpDevice replug (hidden), Task Scheduler autostart (logon, highest privileges, no battery/time limits), HTTP API, Edge `--app` UI window.
-- `toast.go` — in-game popup: topmost, click-through, no-activate layered Win32/GDI window (works in Borderless, not exclusive Fullscreen).
-- `ui/index.html` — embedded UI with cynexc branding (loader, footer, Space Grotesk).
-- `go.mod` — module `nfsfix`, Go 1.24, stdlib only.
+## Use
+1. Run `NFS-Controller-Fix.exe` and accept the admin prompt. Admin rights are needed to disable and re-enable the controller.
+2. Launch the game. After the delay you set (40 s by default), the controller is replugged and a popup confirms it.
+3. Closing the window keeps the app running in the tray. To stop it, use **Quit** in the window or right-click the tray icon.
 
-## Build (from any OS)
-```
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o NFS-Controller-Fix.exe .
-```
+Turn on **Start with Windows** to have it start silently at sign-in.
 
-## Features
-- Auto-detect game → wait N s (default 40, 5–120) → replug
-- Controller picker (scrollable radio list; "All detected" or one InstanceId)
-- In-game popups: detected (amber), fixed (green), failed (red); Test button
-- Start with Windows toggle (Task Scheduler `cynexc\NFS Controller Fix`, `--background`)
-- Settings in `%APPDATA%\cynexc\nfs-controller-fix.json`
-- API POSTs require header `X-CX: 1`
-
-## Status / TODO
-- Compiled but **not yet tested on Windows**.
-- Unsigned → SmartScreen warns (user can Unblock zip). Real fix: Azure Trusted Signing / OV cert.
-- Ideas: exe icon (.syso), tray icon, embed Space Grotesk font offline.
+## Build
+Run `build.bat`. It needs Visual Studio or Build Tools with the C++ workload. See [HANDOFF.md](HANDOFF.md) for details.

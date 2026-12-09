@@ -2,3 +2,4 @@ out/
 out2/
 *.exe
 *.zip
+build/
