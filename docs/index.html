@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFS Unbound Controller Fix – controller not working / not detected (PC)</title>
+<meta name="description" content="Free Windows app that fixes the controller not working or not detected in Need for Speed Unbound on PC. Auto-replugs your Xbox, DualSense or XInput gamepad when the game starts. No more unplugging the USB cable.">
+<meta name="keywords" content="NFS Unbound controller fix, Need for Speed Unbound controller not working, NFS Unbound controller not detected, NFS Unbound gamepad not working PC, Xbox controller NFS Unbound, DualSense NFS Unbound">
+<link rel="canonical" href="https://masterichi.github.io/nfs-unbound-controller-fix/">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NFS Unbound Controller Fix – controller not working on PC? Fixed automatically">
+<meta property="og:description" content="Free Windows app: auto-replugs your controller when Need for Speed Unbound starts, so it's always detected.">
+<meta property="og:url" content="https://masterichi.github.io/nfs-unbound-controller-fix/">
+<meta property="og:image" content="https://masterichi.github.io/nfs-unbound-controller-fix/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0F14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NFS Unbound Controller Fix",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "2.5.0",
+  "description": "Fixes the controller not working or not detected in Need for Speed Unbound on PC by automatically replugging the gamepad when the game starts.",
+  "downloadUrl": "https://github.com/MasterIchi/nfs-unbound-controller-fix/releases/latest",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "cynexc"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why is my controller not working in NFS Unbound on PC?",
+     "acceptedAnswer": {"@type": "Answer", "text": "NFS Unbound often fails to pick up a gamepad that was connected before the game started, so it only works after you unplug and replug it. NFS Unbound Controller Fix does that replug automatically when the game reaches the main menu."}},
+    {"@type": "Question", "name": "Is NFS Unbound Controller Fix safe?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It doesn't touch the game's files or memory. It only resets the USB device through the same Windows APIs Device Manager uses. The source code is public on GitHub."}},
+    {"@type": "Question", "name": "Which controllers does it support?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Xbox 360, Xbox One and Series controllers (wired or wireless adapter), DualSense and DualShock, and generic XInput or HID gamepads. You can pick the exact device from the list Device Manager shows."}}
+  ]
+}
+</script>
+<style>
+:root{--cx:#22D3EE;--bg:#0B0F14;--card:#121821;--txt:#F4F6F8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.55}
+a{color:var(--cx)}
+main{max-width:860px;margin:0 auto;padding:56px 20px 8px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--cx);background:rgba(34,211,238,.12);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:40px;line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;font-weight:600}
+h2{font-size:24px;letter-spacing:-.02em;margin:48px 0 14px;font-weight:600}
+h3{font-size:17px;margin:22px 0 6px;font-weight:600}
+p.lead{font-size:18px;opacity:.8;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cx);color:#05222A;font-weight:600;font-size:17px;text-decoration:none;padding:14px 22px;border-radius:12px;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.small{font-size:13px;opacity:.6;margin-top:10px}
+.shot{width:100%;max-width:360px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(244,246,248,.08);justify-self:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(244,246,248,.08);border-radius:14px;padding:18px 20px}
+.card b{display:block;margin-bottom:4px}
+.card span{opacity:.7;font-size:15px}
+ul.sym{padding-left:20px}ul.sym li{margin:6px 0}
+ol.steps{padding-left:20px}ol.steps li{margin:10px 0}
+code{background:rgba(244,246,248,.08);padding:1px 6px;border-radius:6px;font-size:.92em}
+.note{font-size:13px;opacity:.55;text-align:center;margin:48px 0 0}
+@keyframes cx-spin{to{transform:rotate(360deg)}}@keyframes cx-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.55}}
+@keyframes cx-glow{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:0;transform:scale(2.4)}}@keyframes cx-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes cx-blink{0%,45%,100%{opacity:1}55%,90%{opacity:.35}}@keyframes cx-bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.cx-orbit{transform-origin:32px 32px;animation:cx-spin 1.6s cubic-bezier(.6,.1,.4,.9) infinite}.cx-core{transform-origin:32px 32px;animation:cx-pulse 1.6s ease-in-out infinite}
+.cx-halo{transform-origin:55px 32px;animation:cx-glow 1.6s ease-out infinite}.cx-x{color:var(--cx);animation:cx-blink 1.6s steps(1) infinite}
+.cx-word{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1}
+.cx-loader{position:fixed;inset:0;z-index:100;background:#0B0F14;color:#F4F6F8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .4s}
+.cx-loader.done{opacity:0;pointer-events:none}.cx-big{font-size:48px;animation:cx-rise .9s ease-out both .2s}
+.cx-track{width:220px;height:4px;border-radius:2px;background:rgba(244,246,248,.1);overflow:hidden}.cx-fill{width:40%;height:100%;border-radius:2px;background:var(--cx);animation:cx-bar 1.4s cubic-bezier(.5,0,.5,1) infinite}
+.cx-credit{display:flex;justify-content:center;align-items:center;gap:6px;padding:24px 16px 32px;font-size:12px;opacity:.75}
+.cx{display:inline-flex;align-items:center;gap:5px}.cx .cx-word{font-size:15px}
+@media (prefers-reduced-motion:reduce){.cx-orbit,.cx-core,.cx-halo,.cx-x,.cx-fill{animation-duration:6s}}
+</style>
+</head>
+<body>
+<div id="cx-loader" class="cx-loader" role="status" aria-label="Loading">
+  <svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="7"/><g class="cx-orbit"><path d="M48.85 17.86 A22 22 0 1 0 48.85 46.14" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle class="cx-halo" cx="55" cy="32" r="5" fill="var(--cx)"/><circle cx="55" cy="32" r="5" fill="var(--cx)"/></g><circle class="cx-core" cx="32" cy="32" r="4" fill="currentColor"/></svg>
+  <div class="cx-word cx-big">cyne<span class="cx-x">x</span>c</div>
+  <div class="cx-track"><div class="cx-fill"></div></div>
+</div>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="tag">Free · Windows 10 / 11 · v2.5.0</span>
+      <h1>NFS Unbound controller not working? Fixed automatically.</h1>
+      <p class="lead">A tiny Windows app that replugs your controller when Need for Speed Unbound starts. No more pulling the USB cable out every time you launch the game.</p>
+      <a class="btn" href="https://github.com/MasterIchi/nfs-unbound-controller-fix/releases/latest">⬇ Download NFS-Controller-Fix.exe</a>
+      <p class="small">Single exe, no installer. <a href="https://github.com/MasterIchi/nfs-unbound-controller-fix">Open source on GitHub</a>.</p>
+    </div>
+    <img class="shot" src="screenshot.png" width="496" height="879" alt="NFS Unbound Controller Fix app window showing status, controller picker and settings">
+  </section>
+
+  <h2>Does this fix your problem?</h2>
+  <p>It's made for the common Need for Speed Unbound controller problems on PC:</p>
+  <ul class="sym">
+    <li>The controller <b>doesn't work in NFS Unbound</b> until you unplug and replug it.</li>
+    <li>The gamepad is <b>not detected</b> in the main menu or during races.</li>
+    <li>Buttons are <b>mapped wrong</b>, or the game only reacts to keyboard and mouse.</li>
+    <li>An Xbox 360, Xbox One / Series, DualSense, DualShock or generic XInput gamepad <b>stops responding</b> after launching the game.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Run <code>NFS-Controller-Fix.exe</code> and accept the admin prompt. Admin rights are needed to reset a device, just like Device Manager.</li>
+    <li>Start NFS Unbound from Steam, the EA app or Epic. Once the game reaches the main menu (40 s by default), the app power-cycles your controller's USB port. That works even while the game has the controller open.</li>
+    <li>A voice says <b>"Controller fixed successfully"</b>, even in exclusive fullscreen. Then just drive.</li>
+  </ol>
+
+  <div class="cards">
+    <div class="card"><b>Automatic</b><span>Watches for <code>NeedForSpeedUnbound.exe</code> from the tray. Turn on Start with Windows and forget about it.</span></div>
+    <div class="card"><b>Pick your controller</b><span>Choose a device from the Device Manager list, or fix all detected controllers.</span></div>
+    <div class="card"><b>Fullscreen friendly</b><span>Spoken or chime alerts that you hear in exclusive fullscreen. Popups appear in borderless mode.</span></div>
+    <div class="card"><b>Safe and small</b><span>It doesn't touch game files or memory. One small exe, no internet connection, no telemetry.</span></div>
+  </div>
+
+  <h2>FAQ</h2>
+  <h3>Will it get me banned?</h3>
+  <p>No game files or memory are touched. It only resets the USB device through the same Windows APIs Device Manager uses.</p>
+  <h3>Windows SmartScreen warns about the exe</h3>
+  <p>The exe isn't code-signed yet. Click <i>More info → Run anyway</i>, or build it yourself from the source on GitHub.</p>
+  <h3>The app says the fix failed</h3>
+  <p>Open the app and check the Activity log. Then try a USB port directly on the PC (not a hub), or pick your exact controller in the Controller list.</p>
+  <h3>Does it work for other games?</h3>
+  <p>Yes. Change the game process under <i>Advanced</i>, for example <code>NeedForSpeedHeat.exe</code>.</p>
+
+  <p class="note">Unofficial fan-made tool. Not affiliated with or endorsed by Electronic Arts or Criterion Games. Need for Speed is a trademark of Electronic Arts Inc.</p>
+</main>
+
+<footer class="cx-credit">Developed by
+  <span class="cx" aria-label="cynexc"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="7"/><g class="cx-orbit"><path d="M48.85 17.86 A22 22 0 1 0 48.85 46.14" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle class="cx-halo" cx="55" cy="32" r="5" fill="var(--cx)"/><circle cx="55" cy="32" r="5" fill="var(--cx)"/></g><circle class="cx-core" cx="32" cy="32" r="4" fill="currentColor"/></svg><b class="cx-word">cyne<span class="cx-x">x</span>c</b></span>
+</footer>
+
+<script>
+  (function(){var t0=Date.now();window.cxReady=function(){setTimeout(function(){var l=document.getElementById('cx-loader');if(!l)return;l.classList.add('done');setTimeout(function(){l.remove()},500)},Math.max(0,900-(Date.now()-t0)))};})();
+  window.addEventListener('load', cxReady);
+</script>
+</body>
+</html>
